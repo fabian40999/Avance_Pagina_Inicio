@@ -1,0 +1,411 @@
+/* Importar fuentes punk-friendly */
+@import url('https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Roboto+Mono:wght@700&family=Bangers&display=swap');
+
+/* Variables CSS para colores punk */
+:root {
+    --color-negro: #1a1a1a;
+    --color-rojo-neon: #ff004f;
+    --color-amarillo-neon: #ffe600;
+    --color-blanco-sucio: #f0f0f0;
+    --color-gris-oscuro: #333333;
+    --color-magenta-punk: #9900ff;
+}
+
+/* Reset y Tipografía */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Roboto Mono', monospace; /* Fuente de programación, "monospace" para un look crudo */
+    line-height: 1.5;
+    color: var(--color-blanco-sucio);
+    background-color: var(--color-negro);
+    overflow-x: hidden; /* Previene scroll horizontal por elementos desbordados intencionadamente */
+}
+
+.container {
+    width: 90%;
+    max-width: 1300px; /* Un poco más ancho */
+    margin: 0 auto;
+    padding: 0 10px;
+}
+
+/* Encabezado Punk */
+.punk-header {
+    background: var(--color-gris-oscuro);
+    border-bottom: 5px solid var(--color-rojo-neon);
+    padding: 15px 0;
+    position: relative;
+    z-index: 100;
+}
+
+.header-grid {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap; /* Para responsividad */
+}
+
+.logo-punk {
+    font-family: 'Permanent Marker', cursive; /* Estilo graffiti */
+    font-size: 2.5em;
+    color: var(--color-amarillo-neon);
+    text-decoration: none;
+    text-shadow: 2px 2px 0px var(--color-rojo-neon); /* Efecto 3D / sombra */
+    white-space: nowrap; /* Evita que el logo se rompa en varias líneas */
+}
+
+.punk-nav ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.punk-nav li {
+    margin-left: 30px;
+    position: relative;
+}
+
+.punk-nav a {
+    color: var(--color-blanco-sucio);
+    text-decoration: none;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 1.1em;
+    padding: 5px 0;
+    transition: color 0.2s ease, text-shadow 0.2s ease;
+}
+
+.punk-nav a:hover {
+    color: var(--color-rojo-neon);
+    text-shadow: 0 0 5px var(--color-amarillo-neon);
+}
+
+/* Botón CTA en la navegación */
+.btn-punk-cta {
+    background: var(--color-rojo-neon);
+    color: var(--color-negro) !important;
+    padding: 8px 18px;
+    border: 2px solid var(--color-amarillo-neon);
+    border-radius: 3px;
+    text-shadow: none; /* Quita la sombra del texto por defecto */
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-punk-cta:hover {
+    background: var(--color-amarillo-neon);
+    color: var(--color-negro) !important;
+    border-color: var(--color-rojo-neon);
+    text-shadow: none;
+}
+
+/* Hero Section Punk */
+.hero-punk-section {
+    background: url('punk-bg.jpg') no-repeat center center/cover; /* **IMAGEN REQUERIDA** */
+    position: relative;
+    min-height: 550px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 40px 0;
+}
+
+/* Efecto de ruido/grunge en el hero (overlay) */
+.hero-punk-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.7); /* Oscurece la imagen */
+    backdrop-filter: blur(2px); /* Un ligero desenfoque */
+    z-index: 1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+.hero-punk-section h2 {
+    font-family: 'Bangers', cursive; /* Fuente más impactante */
+    font-size: 5em;
+    color: var(--color-amarillo-neon);
+    text-shadow: 5px 5px 0px var(--color-rojo-neon), -2px -2px 0px var(--color-magenta-punk); /* Múltiples sombras */
+    line-height: 1;
+    margin-bottom: 20px;
+}
+
+.hero-punk-section .slogan {
+    font-family: 'Permanent Marker', cursive;
+    font-size: 1.5em;
+    color: var(--color-blanco-sucio);
+    margin-bottom: 30px;
+    text-shadow: 1px 1px 0px var(--color-gris-oscuro);
+}
+
+/* Botones principales */
+.btn-primary-punk, .btn-secondary-punk {
+    display: inline-block;
+    padding: 12px 25px;
+    border-radius: 0; /* Sin bordes redondeados, más crudo */
+    text-transform: uppercase;
+    font-weight: 700;
+    text-decoration: none;
+    font-size: 1.1em;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-primary-punk {
+    background: var(--color-rojo-neon);
+    color: var(--color-negro);
+    border: 3px solid var(--color-amarillo-neon);
+    box-shadow: 4px 4px 0px var(--color-magenta-punk); /* Efecto de "sticker" o pegado */
+}
+
+.btn-primary-punk:hover {
+    background: var(--color-amarillo-neon);
+    color: var(--color-negro);
+    border-color: var(--color-rojo-neon);
+    box-shadow: 2px 2px 0px var(--color-rojo-neon);
+    transform: translateY(-2px);
+}
+
+/* Sección Manifiesto (Grid) */
+.manifiesto-section {
+    background: var(--color-gris-oscuro);
+    padding: 60px 0;
+    text-align: center;
+    border-top: 5px dashed var(--color-rojo-neon); /* Bordes rasgados simulados */
+    border-bottom: 5px dashed var(--color-rojo-neon);
+}
+
+.manifiesto-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 40px;
+}
+
+.manifesto-card {
+    background: var(--color-negro);
+    padding: 30px;
+    border: 3px solid var(--color-amarillo-neon);
+    box-shadow: 0 0 15px rgba(255, 0, 79, 0.4); /* Efecto de brillo/neón */
+    transform: rotate(calc(var(--i) * 3deg - 6deg)); /* Ligera rotación para efecto desordenado */
+    /* Usar custom properties --i en HTML o JS si se quiere rotación diferente */
+    position: relative;
+    overflow: hidden; /* Para el efecto de "rasgado" */
+}
+
+/* Simular un borde rasgado con ::before y ::after */
+.manifesto-card::before, .manifesto-card::after {
+    content: '';
+    position: absolute;
+    background: var(--color-rojo-neon);
+    width: 100%;
+    height: 10px;
+    left: 0;
+}
+
+.manifesto-card::before {
+    top: 0;
+    transform: skewX(-45deg); /* Efecto rasgado diagonal */
+    left: -20px;
+}
+
+.manifesto-card::after {
+    bottom: 0;
+    transform: skewX(45deg);
+    right: -20px;
+}
+
+.manifesto-card h3 {
+    font-family: 'Bangers', cursive;
+    font-size: 2em;
+    color: var(--color-rojo-neon);
+    margin-bottom: 15px;
+    text-shadow: 2px 2px 0px var(--color-magenta-punk);
+}
+
+.manifesto-card p {
+    font-size: 1.1em;
+    color: var(--color-blanco-sucio);
+}
+
+/* Sección Arsenal (Galería) */
+.arsenal-preview {
+    padding: 60px 0;
+    text-align: center;
+}
+
+.arsenal-preview h3 {
+    font-family: 'Permanent Marker', cursive;
+    font-size: 3em;
+    color: var(--color-amarillo-neon);
+    margin-bottom: 40px;
+    text-shadow: 3px 3px 0px var(--color-rojo-neon);
+}
+
+.instrument-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.gallery-item {
+    background: var(--color-gris-oscuro);
+    padding: 20px;
+    border: 2px solid var(--color-magenta-punk);
+    box-shadow: 0 0 10px rgba(153, 0, 255, 0.5); /* Brillo magenta */
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.gallery-item:hover {
+    transform: scale(1.02) rotate(-1deg); /* Ligera inclinación al pasar el ratón */
+    box-shadow: 0 0 20px rgba(255, 0, 79, 0.8); /* Brillo rojo más intenso */
+}
+
+.gallery-item img {
+    max-width: 100%;
+    height: auto;
+    margin-bottom: 15px;
+    border: 1px dashed var(--color-blanco-sucio); /* Borde punteado */
+}
+
+.gallery-item h4 {
+    font-family: 'Bangers', cursive;
+    color: var(--color-rojo-neon);
+    font-size: 1.8em;
+    margin-bottom: 10px;
+}
+
+.gallery-item p {
+    font-size: 1em;
+    color: var(--color-blanco-sucio);
+    margin-bottom: 20px;
+}
+
+.btn-secondary-punk {
+    background: var(--color-magenta-punk);
+    color: var(--color-blanco-sucio);
+    border: 2px solid var(--color-amarillo-neon);
+    text-shadow: 1px 1px 0px var(--color-negro);
+}
+
+.btn-secondary-punk:hover {
+    background: var(--color-amarillo-neon);
+    color: var(--color-negro);
+    border-color: var(--color-magenta-punk);
+}
+
+/* Llamada a la Acción Final */
+.cta-banner-punk {
+    background: var(--color-rojo-neon);
+    padding: 80px 0;
+    text-align: center;
+    border-top: 5px solid var(--color-amarillo-neon);
+    border-bottom: 5px solid var(--color-amarillo-neon);
+    margin-top: 40px;
+    box-shadow: 0 0 20px rgba(255, 0, 79, 0.6);
+}
+
+.cta-banner-punk h2 {
+    font-family: 'Permanent Marker', cursive;
+    font-size: 3.5em;
+    color: var(--color-amarillo-neon);
+    text-shadow: 4px 4px 0px var(--color-negro);
+    margin-bottom: 30px;
+}
+
+/* Footer Punk */
+.punk-footer {
+    background: var(--color-gris-oscuro);
+    color: var(--color-blanco-sucio);
+    text-align: center;
+    padding: 25px 0;
+    margin-top: 0;
+    border-top: 5px solid var(--color-magenta-punk);
+}
+
+.punk-footer p {
+    font-size: 0.9em;
+    margin-bottom: 10px;
+}
+
+.social-icons a {
+    color: var(--color-amarillo-neon);
+    font-size: 1.5em;
+    margin: 0 10px;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.social-icons a:hover {
+    color: var(--color-rojo-neon);
+}
+
+
+/* Media Queries para Responsividad Punk */
+@media (max-width: 900px) {
+    .hero-punk-section h2 {
+        font-size: 3.5em;
+    }
+}
+
+@media (max-width: 768px) {
+    .logo-punk {
+        font-size: 2em;
+        text-align: center;
+        width: 100%;
+        margin-bottom: 15px;
+    }
+
+    .header-grid {
+        flex-direction: column;
+    }
+
+    .punk-nav ul {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .punk-nav li {
+        margin: 10px 0;
+    }
+
+    .hero-punk-section h2 {
+        font-size: 2.5em;
+    }
+
+    .hero-punk-section .slogan {
+        font-size: 1.2em;
+    }
+
+    .manifesto-card {
+        transform: none; /* Elimina la rotación en móviles para mejor lectura */
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-punk-section h2 {
+        font-size: 1.8em;
+        text-shadow: 3px 3px 0px var(--color-rojo-neon);
+    }
+
+    .hero-punk-section .slogan {
+        font-size: 1em;
+    }
+
+    .btn-primary-punk, .btn-secondary-punk {
+        padding: 10px 20px;
+        font-size: 1em;
+    }
+}
